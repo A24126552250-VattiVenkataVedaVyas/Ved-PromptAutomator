@@ -5,17 +5,17 @@ from app.schemas.common import RiskItem, MitigationItem
 class EcommerceExample(BaseModel):
     model_config = ConfigDict(extra="forbid")
     title: str = Field(min_length=3, max_length=120)
-    description: str = Field(min_length=30, max_length=1200)
+    description: str = Field(min_length=15, max_length=350)
     automation_level: str = Field(min_length=3, max_length=160)
 
 
 class EcommerceOutput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    feasibility_analysis: str = Field(min_length=100, max_length=2500)
+    feasibility_analysis: str = Field(min_length=40, max_length=600)
     examples: list[EcommerceExample] = Field(min_length=5, max_length=5)
     risks: list[RiskItem] = Field(min_length=3, max_length=3)
     mitigations: list[MitigationItem] = Field(min_length=3, max_length=3)
-    final_conclusion: str = Field(min_length=60, max_length=1500)
+    final_conclusion: str = Field(min_length=30, max_length=400)
 
     @model_validator(mode="after")
     def mitigations_match_risks(self):

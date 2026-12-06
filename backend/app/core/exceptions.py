@@ -1,3 +1,6 @@
+"""Domain exceptions. Messages are safe to show to API clients."""
+
+
 class PromptGuardError(Exception):
     """Base exception for expected application failures."""
 
@@ -12,3 +15,7 @@ class ModelConfigurationError(PromptGuardError):
 
 class ModelExecutionError(PromptGuardError):
     """Raised when the model pipeline cannot produce a valid result."""
+
+
+class ModelTimeoutError(ModelExecutionError):
+    """Raised when the model pipeline exceeds the overall time budget."""

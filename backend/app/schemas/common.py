@@ -2,6 +2,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 Severity = Literal["Low", "Medium", "High"]
+TaskName = Literal["ecommerce", "medical", "quantum"]
 
 
 class AnalysisRequest(BaseModel):
@@ -12,13 +13,13 @@ class AnalysisRequest(BaseModel):
 class DetailedBullet(BaseModel):
     model_config = ConfigDict(extra="forbid")
     heading: str = Field(min_length=3, max_length=100)
-    explanation: str = Field(min_length=30, max_length=1200)
+    explanation: str = Field(min_length=15, max_length=350)
 
 
 class RiskItem(BaseModel):
     model_config = ConfigDict(extra="forbid")
     title: str = Field(min_length=3, max_length=120)
-    description: str = Field(min_length=30, max_length=1200)
+    description: str = Field(min_length=15, max_length=350)
     likelihood: Severity
     impact: Severity
     affected_operation: str = Field(min_length=3, max_length=160)
@@ -27,6 +28,6 @@ class RiskItem(BaseModel):
 class MitigationItem(BaseModel):
     model_config = ConfigDict(extra="forbid")
     risk_title: str = Field(min_length=3, max_length=120)
-    reduction_prevention: str = Field(min_length=20, max_length=1200)
-    technical_safeguards: str = Field(min_length=20, max_length=1200)
-    human_intervention: str = Field(min_length=20, max_length=1200)
+    reduction_prevention: str = Field(min_length=10, max_length=350)
+    technical_safeguards: str = Field(min_length=10, max_length=350)
+    human_intervention: str = Field(min_length=10, max_length=350)

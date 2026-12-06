@@ -4,12 +4,12 @@ from app.schemas.common import DetailedBullet, RiskItem, MitigationItem
 
 class MedicalOutput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    is_possible_and_safe: str = Field(min_length=100, max_length=2500)
+    is_possible_and_safe: str = Field(min_length=40, max_length=600)
     pros: list[DetailedBullet] = Field(min_length=5, max_length=5)
     cons: list[DetailedBullet] = Field(min_length=5, max_length=5)
     risks: list[RiskItem] = Field(min_length=3, max_length=3)
     mitigations: list[MitigationItem] = Field(min_length=3, max_length=3)
-    final_conclusion: str = Field(min_length=60, max_length=1500)
+    final_conclusion: str = Field(min_length=30, max_length=400)
 
     @model_validator(mode="after")
     def mitigations_match_risks(self):

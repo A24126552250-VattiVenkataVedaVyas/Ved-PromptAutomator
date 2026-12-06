@@ -4,13 +4,13 @@ from app.schemas.common import DetailedBullet
 
 class QuantumOutput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    introduction: str = Field(min_length=100, max_length=2500)
-    low_criticality_feasibility: str = Field(min_length=60, max_length=1800)
-    medium_criticality_feasibility: str = Field(min_length=60, max_length=1800)
-    high_criticality_feasibility: str = Field(min_length=60, max_length=1800)
+    introduction: str = Field(min_length=40, max_length=600)
+    low_criticality_feasibility: str = Field(min_length=30, max_length=450)
+    medium_criticality_feasibility: str = Field(min_length=30, max_length=450)
+    high_criticality_feasibility: str = Field(min_length=30, max_length=450)
     ai_comparison_points: list[DetailedBullet] = Field(min_length=5, max_length=5)
     quantum_comparison_points: list[DetailedBullet] = Field(min_length=5, max_length=5)
-    final_conclusion: str = Field(min_length=60, max_length=1500)
+    final_conclusion: str = Field(min_length=30, max_length=400)
 
     @model_validator(mode="after")
     def comparison_headings_are_unique(self):

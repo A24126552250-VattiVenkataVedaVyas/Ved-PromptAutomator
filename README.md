@@ -10,8 +10,10 @@ PromptAutomator is an original full-stack implementation for the Prompt Automati
 - **MedGuard:** medical automation feasibility, exactly five pros and five cons, three risks and three matching mitigations, with clinician oversight boundaries.
 - **QuantumLens:** low-, medium- and high-criticality feasibility plus five AI and five quantum comparison points.
 - Markdown and JSON report export.
-- Typed API errors, request validation, response request IDs, configurable model timeout and optional distinct fallback model.
-- Automated backend tests and frontend production build in GitHub Actions.
+- Typed API errors with request IDs, request validation, retry with backoff, an overall time budget and an optional distinct fallback model.
+- Performance: async pipelines reused across requests, TTL response cache, gzip, lazy-loaded results view and split frontend bundles.
+- Abuse protection: per-client rate limiting, request-size limits, security headers and exact-origin CORS.
+- Automated backend tests, frontend tests, type-check and production build in GitHub Actions.
 
 ## Architecture
 
@@ -46,7 +48,7 @@ cd backend
 python -m venv .venv
 # Windows PowerShell: .venv\\Scripts\\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 cp .env.example .env
 ```
 
@@ -71,6 +73,8 @@ npm run dev
 
 Open http://localhost:5173.
 
+The first time (or after changing dependencies) `npm install` regenerates `package-lock.json`; commit it so CI can use `npm ci`.
+
 If the backend is hosted elsewhere, set `VITE_API_BASE_URL` at frontend build time.
 
 ## Run tests
@@ -86,6 +90,14 @@ Frontend production build:
 cd frontend
 npm install
 npm run build
+```
+
+Frontend tests and type-check:
+
+```
+cd frontend
+npm test
+npm run typecheck
 ```
 
 Tests use deterministic mock runnables; they do not require a Gemini key. Live provider verification must be run separately with a valid key and network access.
@@ -110,6 +122,8 @@ Tests use deterministic mock runnables; they do not require a Gemini key. Live p
 - Request bodies are not logged by the application middleware.
 - Medical output is informational and does not replace clinical judgment, diagnosis or treatment.
 - AI-generated assessments can be incomplete or incorrect. Verify domain-specific claims before operational use.
+- Rate limiting is per process; put a gateway or shared store in front when running several instances.
+- Set `APP_ENV=production` to disable API docs, enable HSTS and reject wildcard CORS.
 - Configure production CORS with exact trusted origins and deploy behind HTTPS, an appropriate gateway and managed secrets.
 
 ## CI
@@ -118,5 +132,5 @@ GitHub Actions runs the backend test suite and frontend production build on push
 
 ## License
 
-Choose and add a license before public distribution.
+MIT. See [LICENSE](LICENSE).
 

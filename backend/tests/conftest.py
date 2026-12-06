@@ -1,9 +1,21 @@
 import pytest
 from langchain_core.runnables import RunnableLambda
+from app.api import routes
+from app.config import get_settings
+from app.core.rate_limit import SlidingWindowRateLimiter
+from app.main import app
 from app.schemas.ecommerce import EcommerceOutput, EcommerceExample
 from app.schemas.medical import MedicalOutput
 from app.schemas.quantum import QuantumOutput
 from app.schemas.common import DetailedBullet, RiskItem, MitigationItem
+
+
+@pytest.fixture(autouse=True)
+def isolated_app_state():
+    """Give every test a fresh response cache and rate limiter."""
+    routes._response_cache().clear()
+    app.state.rate_limiter = SlidingWindowRateLimiter(get_settings().rate_limit_per_minute)
+    yield
 
 
 def risk_bundle():

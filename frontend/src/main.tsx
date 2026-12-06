@@ -1,4 +1,15 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
+import { ErrorBoundary } from './components/ErrorBoundary';
+
+const container = document.getElementById('root');
+if (!container) throw new Error('Root element #root was not found.');
+
+ReactDOM.createRoot(container).render(
+  <React.StrictMode>
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
+  </React.StrictMode>,
+);

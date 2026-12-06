@@ -1,15 +1,12 @@
-# GitHub submission setup
+# GitHub submission
 
-The recommended submission branch is `main`.
-
-After extracting the project archive and opening a terminal in the `promptguard-ai` directory:
+The submission branch is `main`. The submission form needs only the repository URL and the branch name.
 
 ```bash
-git init -b main
 git add .
-git commit -m "Build PromptGuard AI hackathon submission"
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/promptguard-ai.git
-git push -u origin main
+git commit -m "Optimize PromptAutomator: performance, error handling and security"
+git push origin main
 ```
 
-Create an empty GitHub repository named `promptguard-ai` first. Do not commit `backend/.env`; the root `.gitignore` excludes environment secrets. Submit the resulting repository URL and branch name `main`.
+Never commit `backend/.env`; the root `.gitignore` excludes it. Commit `frontend/package-lock.json`
+(regenerate it with `npm install` after changing dependencies) so `npm ci` and CI are reproducible.

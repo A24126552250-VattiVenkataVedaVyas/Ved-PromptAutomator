@@ -16,3 +16,7 @@ def test_rejects_invalid_or_injection_like_query(value):
 def test_rejects_oversized_query():
     with pytest.raises(InputRejectedError):
         validate_query("Explain AI " + "x" * 5000)
+
+
+def test_control_characters_are_stripped():
+    assert validate_query("Explain\x00 safe AI\x07 automation in retail.") == "Explain safe AI automation in retail."
